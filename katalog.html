@@ -44,6 +44,8 @@
   .kat-bar button:hover{border-color:var(--green);color:var(--green)}
   .kat-bar button.active{background:var(--green);border-color:var(--green);color:#0e0e0e;font-weight:700}
 
+  .neu{display:inline-block;background:var(--gold);color:#0e0e0e;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:2px}
+
   .grid{display:flex;flex-direction:column;gap:14px}
 
   .card{
@@ -130,6 +132,9 @@ const beschreibungen = {
   "trockenmauer.pdf":             { titel: "Die Trockenmauer",                       info: "Bauen, bepflanzen, beleben – Naturstein ohne Mörtel",                sortierTitel: "Trockenmauer, Die", kategorie: "Garten & Pflanzen" },
 };
 
+// Das jeweils neueste E-Book bekommt den Vermerk „Neu“. Beim nächsten E-Book hier den Dateinamen austauschen.
+const NEU = "homeassistant.pdf";
+
 const REPO = "smart-home-garden/smart-home-garden.github.io";
 const grid = document.getElementById("grid");
 const azBar = document.getElementById("azBar");
@@ -198,7 +203,7 @@ function render() {
     a.addEventListener("click", () => zaehleDownload(datei));
     a.innerHTML = `
       <div class="card-icon">PDF</div>
-      <div class="card-text"><h2>${titel}</h2><p>${info}</p></div>
+      <div class="card-text"><h2>${datei === NEU ? '<span class="neu">Neu</span>' : ""}${titel}</h2><p>${info}</p></div>
       <span class="dl">↓</span>
     `;
     grid.appendChild(a);

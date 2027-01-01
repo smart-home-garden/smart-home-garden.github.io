@@ -28,6 +28,7 @@
   .item h2{font-size:.9rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .item p{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .arrow{color:var(--gold);font-size:1.1rem;flex-shrink:0}
+  .neu{display:inline-block;background:var(--gold);color:#0e0e0e;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:2px}
   .kat{display:flex;flex-direction:column;gap:14px}
   .kat + .kat{margin-top:22px}
   .kat-titel{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -140,6 +141,9 @@
   const kategorien = ["Aktion", "Smart Home & Technik", "Sicherheit", "Rasen", "Garten & Pflanzen", "Übersicht", "Weitere Guides"];
   const kategorieTitel = { "Aktion": "🔥 Aktion", "Übersicht": "Alle Produktlinks 2026" };
 
+  // Das jeweils neueste E-Book bekommt den Vermerk „Neu“. Beim nächsten E-Book hier den Dateinamen austauschen.
+  const NEU = "homeassistant.pdf";
+
   const REPO = "smart-home-garden/smart-home-garden.github.io";
   const list = document.getElementById("list");
 
@@ -158,6 +162,7 @@
     a.addEventListener("click", () => zaehleDownload(datei));
     const icon = document.createElement("div"); icon.className = "icon"; icon.textContent = "PDF";
     const h2 = document.createElement("h2"); h2.textContent = meta.titel || titelAusDateiname(datei);
+    if (datei === NEU) { const b = document.createElement("span"); b.className = "neu"; b.textContent = "Neu"; h2.prepend(b); }
     const p = document.createElement("p");   p.textContent = meta.info || "PDF zum Download";
     const text = document.createElement("div"); text.className = "item-text"; text.append(h2, p);
     const arrow = document.createElement("span"); arrow.className = "arrow"; arrow.textContent = "↓";
