@@ -122,7 +122,6 @@
      Mit Eintrag unten bestimmst du Titel, Text und Reihenfolge.
      ====================================================== */
   const beschreibungen = {
-    "blackfriday.pdf":              { titel: "Black Friday Deal-Liste",                info: "Alle Empfehlungen aus meinen E-Books – sortiert & verlinkt für den Black Friday", kategorie: "Aktion" },
     "smarthome.pdf":                { titel: "Smart Home für Einsteiger",              info: "Apple Home und Matter verständlich erklärt", kategorie: "Smart Home & Technik" },
     "homeassistant.pdf":            { titel: "Smart Home mit Home Assistant",          info: "Deine eigene Zentrale auf dem Raspberry Pi", kategorie: "Smart Home & Technik" },
     "dersmartehausgarten.pdf":      { titel: "Der smarte Hausgarten",                  info: "Dein kompletter Leitfaden: Planung, Technik & Smart Home", kategorie: "Smart Home & Technik" },
@@ -133,12 +132,13 @@
     "maehroboter.pdf":              { titel: "Mähroboter – Wer die Wahl hat, hat die Qual", info: "Der große Mähroboter-Guide: Draht, RTK, LiDAR oder KI-Kamera", kategorie: "Rasen" },
     "mediterranepflanzen.pdf":      { titel: "Mediterrane Pflanzen richtig schneiden", info: "Olivenbaum bis Oleander – schneiden, überwintern, neu starten", kategorie: "Garten & Pflanzen" },
     "trockenmauer.pdf":             { titel: "Die Trockenmauer",                       info: "Bauen, bepflanzen, beleben – Naturstein ohne Mörtel", kategorie: "Garten & Pflanzen" },
+    "blackfriday.pdf":              { titel: "Black Friday Deal-Liste",                info: "Nahezu alle Links aus 2026 an einem Ort", kategorie: "Übersicht" },
   };
 
-  // Reihenfolge der Bereiche auf der Seite. "Aktion" erscheint hervorgehoben ganz oben.
+  // Reihenfolge der Bereiche auf der Seite. "Aktion" erscheint hervorgehoben ganz oben (derzeit leer).
   // PDFs ohne Eintrag oben landen unter "Weitere Guides".
-  const kategorien = ["Aktion", "Smart Home & Technik", "Sicherheit", "Rasen", "Garten & Pflanzen", "Weitere Guides"];
-  const kategorieTitel = { "Aktion": "🔥 Aktion" };
+  const kategorien = ["Aktion", "Smart Home & Technik", "Sicherheit", "Rasen", "Garten & Pflanzen", "Übersicht", "Weitere Guides"];
+  const kategorieTitel = { "Aktion": "🔥 Aktion", "Übersicht": "Alle Produktlinks 2026" };
 
   const REPO = "smart-home-garden/smart-home-garden.github.io";
   const list = document.getElementById("list");
